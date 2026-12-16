@@ -268,3 +268,14 @@
       changed_when: "'added=1' in paperclip_allow.stdout"
       failed_when: false  # best effort: an unreadable settings file must not stop the sync
       when: "'claude-agent-host' in dotm_capabilities"
+
+    # Auto mode rules (capability claude-agent-host): Claude sessions on this Mac may push branches to,
+    # and merge pull requests in, the repositories of the user's own GitHub account without a prompt.
+    # The step adds two prose entries to autoMode in the live ~/.claude/settings.json (the only file
+    # the auto mode classifier reads them from) and keeps "$defaults", so every built-in block stays.
+    - name: Teach auto mode that the getfatday repos are trusted and their PRs may merge
+      ansible.builtin.command: "{{ playbook_dir }}/../modules/claude-agent/ensure-automode-rules.sh"
+      register: automode_rules
+      changed_when: "'changed=1' in automode_rules.stdout"
+      failed_when: false  # best effort: an unreadable settings file must not stop the sync
+      when: "'claude-agent-host' in dotm_capabilities"
