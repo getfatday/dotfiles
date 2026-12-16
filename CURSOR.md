@@ -353,7 +353,7 @@ postgresql.conf, setup automated backup script, integrate with launchd
 ### Issue: Modules Without files/ Causing Stow Errors
 **Solution**: Don't declare `stow_dirs` in app-only modules
 - Only declare if `files/` directory exists
-- Example: handbrake, 1password modules
+- Example: figma, 1password modules
 
 ## Related Repositories
 

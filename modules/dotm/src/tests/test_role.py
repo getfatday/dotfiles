@@ -154,7 +154,8 @@ OPT_IN = {"tart": ["virtualization-host"], "session-host": ["session-host"], "he
 def test_repo_base_modules_require_the_macos_platform_or_a_declared_capability():
     """Landing contract: a base module requires nothing, `macos`, or `macos` plus a capability
     profiles.yml lists under `declared_capabilities:` (named per module in OPT_IN). It carries
-    `macos` only when every package it declares is a Homebrew cask, formula, tap or mas id. A Mac
+    `macos` only when every package it declares is a Homebrew cask, formula, tap or mas id, or when
+    it declares no package and only deploys config files for a Mac app installed outside Homebrew. A Mac
     (the default platform) therefore resolves base_modules minus its exclusions minus the opt-in
     modules, as before; only a machine that declares a non-macOS platform drops the rest."""
     data = yaml.safe_load(PROFILES_YML.read_text())
@@ -171,10 +172,12 @@ def test_repo_base_modules_require_the_macos_platform_or_a_declared_capability()
             assert not config.get("apt_packages"), f"{name} requires macos but lists apt packages"
             # An opt-in module may carry no packages when its payload is a deploy.yml block gated
             # on the same capability (session-host: pmset and systemsetup need root and are not
-            # package keys). Every other requiring module installs something.
+            # package keys). Every other requiring module installs something or deploys config files
+            # (stow_dirs): chatgpt, claude, finances and grammarly configure Mac apps that are installed
+            # outside Homebrew, which refuses to install a cask over an app already in /Applications.
             assert name in OPT_IN or any(config.get(k) for k in ("homebrew_casks", "homebrew_packages",
                                                                   "homebrew_taps", "mas_installed_apps",
-                                                                  "github_releases")), \
+                                                                  "github_releases", "stow_dirs")), \
                 f"{name} requires macos for nothing"
         if name in OPT_IN:
             opt_in.append(name)
