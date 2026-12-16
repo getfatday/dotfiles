@@ -39,6 +39,7 @@ declared_capabilities:
   - hermes-host           # runs the Hermes Agent <-> Claude Code bridge (module hermes) and owns the platform install (module hermes-platform)
   - llm-proxy-host        # runs the local LiteLLM proxy on 127.0.0.1:4000 (module litellm)
   - hermes-discord        # renders the default Hermes profile's Discord gateway config (module hermes-discord)
+  - claude-agent-host     # personal Mac whose shells read the personal Claude Code token from 1Password (module claude-agent); never on a work Mac
 
 # Base modules installed on ALL systems
 base_modules:
@@ -50,6 +51,7 @@ base_modules:
   - chatgpt
   - chrome
   - claude
+  - claude-agent
   - claude-squad
   - cursor
   - database
