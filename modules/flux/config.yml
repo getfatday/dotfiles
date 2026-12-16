@@ -3,8 +3,7 @@
 # Blue light filter for reducing eye strain
 
 # f.lux from Homebrew Cask
-homebrew_casks:
-  - flux
+# flux cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Note: This module provides:
 # - f.lux blue light filter for reducing eye strain

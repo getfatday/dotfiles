@@ -3,8 +3,7 @@
 # Cloud file storage and sync
 
 # Dropbox from Homebrew Cask
-homebrew_casks:
-  - dropbox
+# dropbox cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Note: This module provides:
 # - Dropbox cloud file storage and sync

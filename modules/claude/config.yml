@@ -3,8 +3,7 @@
 # Anthropic Claude desktop application
 
 # Claude from Homebrew Cask (Apple Silicon)
-homebrew_casks:
-  - claude
+# claude cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Stow directories for Claude configs
 stow_dirs:

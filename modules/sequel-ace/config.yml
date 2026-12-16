@@ -3,8 +3,7 @@
 # MySQL/MariaDB database management GUI
 
 # Sequel Ace from Homebrew Cask
-homebrew_casks:
-  - sequel-ace
+# sequel-ace cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Note: This module provides:
 # - Sequel Ace MySQL/MariaDB database management GUI (successor to Sequel Pro)

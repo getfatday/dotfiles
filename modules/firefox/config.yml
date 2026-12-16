@@ -3,8 +3,7 @@
 # Mozilla Firefox web browser
 
 # Firefox from Homebrew Cask
-homebrew_casks:
-  - firefox
+# firefox cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Note: This module provides:
 # - Mozilla Firefox web browser from Homebrew Cask

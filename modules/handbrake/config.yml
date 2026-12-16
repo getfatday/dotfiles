@@ -3,8 +3,7 @@
 # Video transcoding application
 
 # Handbrake from Homebrew Cask
-homebrew_casks:
-  - handbrake
+# handbrake cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Note: This module provides:
 # - Handbrake video transcoder from Homebrew Cask
