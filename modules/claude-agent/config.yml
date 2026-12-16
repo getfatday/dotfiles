@@ -1,0 +1,21 @@
+---
+# claude-agent module
+# Personal Claude Code sign-in for headless sessions (launchd, SSH, Remote Control) on personal
+# Macs only. Each new zsh tree reads CLAUDE_CODE_OAUTH_TOKEN from 1Password with this Mac's
+# 1Password service account. The service-account token sits in the login Keychain (service
+# op-service-account), never in the repo; the op:// reference below holds no secret.
+#
+# Selected only on a Mac that declares `claude-agent-host` under `capabilities:` in its
+# ~/.config/dotm/config.yml. No role provides it, so a work Mac (any role) never gets it.
+# Per machine, once, before `dotm sync`:
+#   security add-generic-password -a "$USER" -s op-service-account -w   # paste the token at the prompt
+# Relies on: 1password (same op cask), claude.
+requires: [macos, claude-agent-host]
+homebrew_casks:
+  - 1password-cli                 # `op`, which reads the token; the 1password module installs the same cask
+
+stow_dirs:
+  - claude-agent
+
+mergeable_files:
+  - ".zshenv"

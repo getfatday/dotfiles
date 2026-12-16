@@ -147,7 +147,8 @@ def test_repo_profiles_define_the_three_roles_and_mixed_is_the_union():
 # each one needs. Requirements are added one PR at a time; every addition extends this map.
 OPT_IN = {"tart": ["virtualization-host"], "session-host": ["session-host"], "hermes": ["hermes-host"],
           "hermes-platform": ["hermes-host"],
-          "litellm": ["llm-proxy-host"], "hermes-discord": ["hermes-discord"]}
+          "litellm": ["llm-proxy-host"], "hermes-discord": ["hermes-discord"],
+          "claude-agent": ["claude-agent-host"]}
 
 
 def test_repo_base_modules_require_the_macos_platform_or_a_declared_capability():
@@ -359,3 +360,34 @@ def test_repo_hermes_discord_is_selected_only_where_hermes_discord_is_declared()
     # Off macOS the capability alone selects nothing.
     pi = resolve_capabilities("personal", ["linux-arm", "apt", "headless", "hermes-discord"], roles)
     assert "hermes-discord" not in select_modules(base, pi, MODULES_DIR)
+
+
+def test_repo_claude_agent_is_selected_only_where_claude_agent_host_is_declared():
+    """The personal Claude Code token: `claude-agent` joins base_modules requiring
+    `claude-agent-host`, which no role provides, so no role (work, personal or mixed) brings it to a
+    machine on its own. A Mac that does not declare it resolves exactly the set it resolved before;
+    a Mac that declares it under `capabilities:` gains claude-agent and nothing else. The module's
+    .zshenv names the 1Password reference only, never a token value."""
+    data = yaml.safe_load(PROFILES_YML.read_text())
+    roles = data["role_capabilities"]
+    base = data["base_modules"]
+    assert "claude-agent" in base
+    config = yaml.safe_load((MODULES_DIR / "claude-agent" / "config.yml").read_text())
+    assert module_requires(config, "claude-agent") == ["macos", "claude-agent-host"]
+    assert ".zshenv" in config["mergeable_files"]
+    assert "claude-agent-host" not in {c for caps in roles.values() for c in caps}
+    assert "claude-agent-host" in data["declared_capabilities"]
+    zshenv = (MODULES_DIR / "claude-agent" / "files" / ".zshenv").read_text()
+    assert "op://" in zshenv and "export OP_SERVICE_ACCOUNT_TOKEN" not in zshenv
+    before = sorted(set(base) - set(OPT_IN))
+    for role in [None, *roles]:
+        without = select_modules(base, resolve_capabilities(role, DEFAULT_PLATFORM, roles), MODULES_DIR)
+        assert "claude-agent" not in without
+        assert without == before, f"role {role}: a machine without the capability changed"
+        with_cap = select_modules(base, resolve_capabilities(role, [*DEFAULT_PLATFORM, "claude-agent-host"], roles),
+                                  MODULES_DIR)
+        assert with_cap == sorted(before + ["claude-agent"]), \
+            f"role {role}: declaring the capability should add exactly claude-agent"
+    # Off macOS the capability alone selects nothing: the Keychain lookup is macOS only.
+    pi = resolve_capabilities("personal", ["linux-arm", "apt", "headless", "claude-agent-host"], roles)
+    assert "claude-agent" not in select_modules(base, pi, MODULES_DIR)
