@@ -257,3 +257,14 @@
       when:
         - "'session-host' in dotm_capabilities"
         - "session_host_remotelogin.stdout is not search('Remote Login: On')"
+
+    # Paperclip agents (capability claude-agent-host): agents the Paperclip board runs on this Mac
+    # may call Paperclip's issue update script without a permission prompt. The step adds that one
+    # allow rule to the live ~/.claude/settings.json when it is missing and leaves the rest of the
+    # file alone, so the settings stay local and a later sync cannot drop the rule.
+    - name: Allow Paperclip's issue update script in the Claude settings
+      ansible.builtin.command: "{{ playbook_dir }}/../modules/claude-agent/ensure-paperclip-allow.sh"
+      register: paperclip_allow
+      changed_when: "'added=1' in paperclip_allow.stdout"
+      failed_when: false  # best effort: an unreadable settings file must not stop the sync
+      when: "'claude-agent-host' in dotm_capabilities"
