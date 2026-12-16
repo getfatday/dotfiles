@@ -256,4 +256,4 @@
         SUDO_ASKPASS: "{{ ansible_facts.env.HOME }}/.local/bin/sudo-askpass"
       when:
         - "'session-host' in dotm_capabilities"
-        - session_host_remotelogin.stdout is not search('Remote Login: On')
+        - "session_host_remotelogin.stdout is not search('Remote Login: On')"

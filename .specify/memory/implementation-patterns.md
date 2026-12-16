@@ -125,7 +125,7 @@ homebrew_casks:
 # Note: No stow_dirs since no files to deploy
 ```
 
-**Example Modules**: `1password`, `handbrake`
+**Example Modules**: `1password`, `figma`
 
 **Anti-Pattern**: Declaring `stow_dirs` when `files/` directory doesn't exist causes stow errors.
 

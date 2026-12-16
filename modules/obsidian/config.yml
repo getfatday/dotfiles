@@ -8,11 +8,10 @@ homebrew_taps:
 
 # Obsidian CLI tools
 homebrew_packages:
-  - obsidian-cli    # CLI for Obsidian vault operations
+  - notesmd-cli     # CLI for Obsidian vault operations (formerly obsidian-cli; renamed in the yakitrak tap)
 
 # Obsidian application
-homebrew_casks:
-  - obsidian
+# obsidian cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Mac App Store apps for Obsidian ecosystem
 mas_installed_apps:

@@ -3,8 +3,7 @@
 # Grammarly Desktop writing assistant
 
 # Grammarly Desktop from Homebrew Cask
-homebrew_casks:
-  - grammarly-desktop
+# grammarly-desktop cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Stow directories for Grammarly configs
 stow_dirs:

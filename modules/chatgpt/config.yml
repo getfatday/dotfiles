@@ -3,8 +3,7 @@
 # OpenAI ChatGPT desktop application
 
 # ChatGPT from Homebrew Cask (Apple Silicon)
-homebrew_casks:
-  - chatgpt
+# chatgpt cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 
 # Stow directories for ChatGPT configs
 stow_dirs:

@@ -2,8 +2,8 @@
 # 1Password module
 # Homebrew Cask application with SSH agent configuration
 
+# 1password cask dropped 2026-12-15: the app is installed outside Homebrew, which refuses to install over it.
 homebrew_casks:
-  - 1password
   - 1password-cli                 # `op` CLI for secret references and env injection
 
 stow_dirs:
