@@ -122,3 +122,18 @@ def test_deploy_yml_runs_it_only_on_a_claude_agent_host():
     assert "'claude-agent-host' in dotm_capabilities" in block
     assert "failed_when: false" in block
     assert "/Users/" not in SCRIPT.read_text(), "the home path is built from $HOME, not written out"
+
+
+def test_keeps_the_file_mode_without_calling_stat(home):
+    # `stat -f %Lp` is the macOS spelling and fails on Linux (GNU stat wants `-c %a`), which broke
+    # this script on the Linux runner. The mode is carried over with cp -p, which both systems share.
+    code = [line for line in SCRIPT.read_text().splitlines() if not line.lstrip().startswith("#")]
+    assert not any("stat " in line for line in code), "stat's flags differ between macOS and Linux"
+    settings = home / ".claude" / "settings.json"
+    for mode in (0o600, 0o644, 0o640):
+        settings.write_text("{}")
+        settings.chmod(mode)
+        r = run(home)
+        assert r.returncode == 0, r.stderr
+        assert "added=1" in r.stdout
+        assert settings.stat().st_mode & 0o777 == mode

@@ -31,8 +31,9 @@ fi
 
 tmp=$(mktemp "$settings.XXXXXX")
 trap 'rm -f "$tmp"' EXIT
+# cp -p gives the new file the old one's mode on macOS and Linux alike; the redirect keeps it.
+cp -p "$settings" "$tmp"
 jq --arg r "$rule" '.permissions.allow = ((.permissions.allow // []) + [$r])' "$settings" > "$tmp"
-chmod "$(stat -f %Lp "$settings")" "$tmp"
 mv "$tmp" "$settings"
 trap - EXIT
 echo "added=1"
